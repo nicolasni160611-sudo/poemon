@@ -1,0 +1,3618 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PokéNexus // FireRed</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#03060b;
+    color:#f1f5f9;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+}
+
+/* =====================================================
+   FUNDO TECNOLÓGICO
+===================================================== */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-5;
+
+    background:
+        linear-gradient(rgba(255,50,50,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,50,50,.025) 1px,transparent 1px);
+
+    background-size:40px 40px;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    top:-250px;
+    left:-200px;
+
+    background:#ff2020;
+    filter:blur(250px);
+    opacity:.05;
+
+    animation:backgroundMove 15s infinite alternate;
+
+    z-index:-4;
+}
+
+@keyframes backgroundMove{
+
+    to{
+        transform:translate(1000px,600px);
+    }
+
+}
+
+/* =====================================================
+   PARTÍCULAS
+===================================================== */
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.particle{
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:#ff4141;
+
+    box-shadow:0 0 12px #ff4141;
+
+    animation:particleMove 9s linear infinite;
+}
+
+.particle:nth-child(1){left:10%;top:90%}
+.particle:nth-child(2){left:25%;top:70%;animation-duration:12s}
+.particle:nth-child(3){left:40%;top:80%;animation-duration:10s}
+.particle:nth-child(4){left:55%;top:60%;animation-duration:14s}
+.particle:nth-child(5){left:70%;top:85%;animation-duration:11s}
+.particle:nth-child(6){left:85%;top:65%;animation-duration:13s}
+.particle:nth-child(7){left:95%;top:90%;animation-duration:8s}
+
+@keyframes particleMove{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-250px);
+        opacity:0;
+    }
+
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+    position:fixed;
+
+    width:260px;
+
+    top:0;
+    bottom:0;
+    left:0;
+
+    background:rgba(5,8,13,.97);
+
+    border-right:1px solid rgba(255,50,50,.18);
+
+    z-index:20;
+
+    box-shadow:15px 0 50px rgba(0,0,0,.45);
+}
+
+.logo{
+    height:80px;
+
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    padding:18px;
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+/* =====================================================
+   POKEBALL
+===================================================== */
+
+.ball{
+    width:42px;
+    height:42px;
+
+    border:2px solid white;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            #e9323e 0 46%,
+            #111 46% 54%,
+            #eee 54%
+        );
+
+    position:relative;
+
+    box-shadow:
+        0 0 20px rgba(255,40,40,.6);
+
+    animation:ballGlow 2s infinite alternate;
+}
+
+.ball::after{
+    content:"";
+
+    position:absolute;
+
+    width:12px;
+    height:12px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:#111;
+
+    border:3px solid white;
+
+    border-radius:50%;
+}
+
+@keyframes ballGlow{
+
+    to{
+        box-shadow:
+            0 0 40px rgba(255,40,40,.9);
+    }
+
+}
+
+.logo h2{
+    font-size:17px;
+
+    letter-spacing:2px;
+}
+
+.logo h2 span{
+    color:#ff4040;
+}
+
+/* =====================================================
+   PERFIL
+===================================================== */
+
+.trainer{
+    padding:20px;
+}
+
+.label{
+    color:#5c6872;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+}
+
+.trainer-box{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:1px solid rgba(255,50,50,.15);
+
+    background:rgba(255,40,40,.035);
+}
+
+.avatar{
+    width:38px;
+    height:38px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #376cff,
+            #843eff
+        );
+
+    font-size:10px;
+
+    font-weight:bold;
+}
+
+.trainer-box strong{
+    font-size:10px;
+}
+
+.trainer-box small{
+    display:block;
+
+    color:#68757f;
+
+    font-size:8px;
+
+    margin-top:4px;
+}
+
+/* =====================================================
+   MENU
+===================================================== */
+
+nav{
+    padding:0 10px;
+}
+
+.nav-title{
+    color:#4d5963;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    padding:15px 10px 7px;
+}
+
+.nav-item{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px;
+
+    margin:3px 0;
+
+    border-radius:8px;
+
+    color:#7f8b95;
+
+    font-size:11px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.nav-item:hover{
+    color:white;
+
+    background:rgba(255,255,255,.04);
+
+    transform:translateX(4px);
+}
+
+.nav-item.active{
+    color:#ff4d4d;
+
+    background:rgba(255,50,50,.08);
+}
+
+.nav-icon{
+    width:20px;
+
+    text-align:center;
+
+    font-size:15px;
+}
+
+.version{
+    position:absolute;
+
+    bottom:18px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#45515b;
+
+    font-size:8px;
+
+    letter-spacing:2px;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+    min-height:100vh;
+}
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar{
+    position:sticky;
+
+    top:0;
+
+    z-index:15;
+
+    height:72px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 30px;
+
+    background:rgba(4,7,11,.78);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.breadcrumb{
+    color:#56636d;
+
+    font-size:10px;
+}
+
+.breadcrumb b{
+    color:white;
+}
+
+.search{
+    width:280px;
+
+    padding:11px 14px;
+
+    border-radius:8px;
+
+    outline:none;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.035);
+
+    color:white;
+
+    font-size:11px;
+
+    transition:.3s;
+}
+
+.search:focus{
+    border-color:#ff4040;
+
+    box-shadow:
+        0 0 25px rgba(255,40,40,.12);
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content{
+    max-width:1600px;
+
+    margin:auto;
+
+    padding:32px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.heading{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    margin-bottom:24px;
+}
+
+.heading h1{
+    font-size:29px;
+}
+
+.heading p{
+    color:#66737d;
+
+    font-size:11px;
+
+    margin-top:7px;
+}
+
+/* =====================================================
+   BOTÃO
+===================================================== */
+
+.button{
+    padding:10px 15px;
+
+    border-radius:8px;
+
+    border:1px solid rgba(255,60,60,.3);
+
+    background:rgba(255,40,40,.05);
+
+    color:#ff6060;
+
+    cursor:pointer;
+
+    font-size:9px;
+
+    transition:.3s;
+}
+
+.button:hover{
+    background:rgba(255,40,40,.13);
+
+    box-shadow:
+        0 0 25px rgba(255,40,40,.12);
+
+    transform:translateY(-2px);
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    min-height:290px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,50,50,.2);
+
+    padding:38px;
+
+    background:
+        radial-gradient(
+            circle at 75% 50%,
+            rgba(255,40,40,.16),
+            transparent 28%
+        ),
+        linear-gradient(
+            120deg,
+            rgba(255,40,40,.045),
+            rgba(50,90,255,.05)
+        );
+}
+
+.hero-text{
+    max-width:60%;
+
+    position:relative;
+
+    z-index:2;
+}
+
+.hero-text small{
+    color:#ff4545;
+
+    letter-spacing:3px;
+
+    font-size:9px;
+}
+
+.hero-text h2{
+    font-size:31px;
+
+    margin-top:12px;
+}
+
+.hero-text p{
+    color:#71808b;
+
+    font-size:11px;
+
+    line-height:1.8;
+
+    margin-top:12px;
+}
+
+/* =====================================================
+   HOLOGRAMA
+===================================================== */
+
+.holo{
+    position:absolute;
+
+    right:90px;
+    top:35px;
+
+    width:220px;
+    height:220px;
+}
+
+.holo-ball{
+    position:absolute;
+
+    width:145px;
+    height:145px;
+
+    left:37px;
+    top:35px;
+
+    border-radius:50%;
+
+    border:3px solid white;
+
+    background:
+        linear-gradient(
+            #e8323d 0 46%,
+            #111 46% 54%,
+            #eee 54%
+        );
+
+    box-shadow:
+        0 0 45px rgba(255,30,30,.7);
+
+    animation:holoRotate 8s linear infinite;
+}
+
+.holo-ball::after{
+    content:"";
+
+    position:absolute;
+
+    width:25px;
+    height:25px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    border:5px solid white;
+
+    background:#111;
+}
+
+@keyframes holoRotate{
+
+    to{
+        transform:rotateY(360deg);
+    }
+
+}
+
+.orbit{
+    position:absolute;
+
+    width:210px;
+    height:80px;
+
+    left:5px;
+    top:68px;
+
+    border:1px solid rgba(255,70,70,.6);
+
+    border-radius:50%;
+
+    transform:rotateX(65deg) rotateZ(20deg);
+
+    animation:orbit 5s linear infinite;
+}
+
+@keyframes orbit{
+
+    to{
+        transform:
+            rotateX(65deg)
+            rotateZ(380deg);
+    }
+
+}
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:14px;
+
+    margin-top:15px;
+}
+
+.stat{
+    padding:20px;
+
+    border-radius:13px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.045),
+            rgba(255,255,255,.01)
+        );
+
+    transition:.3s;
+}
+
+.stat:hover{
+    transform:translateY(-5px);
+
+    border-color:
+        rgba(255,50,50,.35);
+}
+
+.stat small{
+    color:#62707a;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+}
+
+.stat strong{
+    display:block;
+
+    font-size:27px;
+
+    margin:11px 0 6px;
+}
+
+.stat span{
+    color:#ff5050;
+
+    font-size:9px;
+}
+
+/* =====================================================
+   PAINÉIS
+===================================================== */
+
+.two{
+    display:grid;
+
+    grid-template-columns:1.5fr 1fr;
+
+    gap:15px;
+
+    margin-top:15px;
+}
+
+.panel{
+    overflow:hidden;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:rgba(8,12,17,.75);
+}
+
+.panel-header{
+    padding:17px 19px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.panel-header h3{
+    font-size:11px;
+}
+
+.panel-header span{
+    color:#596671;
+
+    font-size:9px;
+}
+
+/* =====================================================
+   POKÉMON CARDS
+===================================================== */
+
+.pokemon-grid{
+    padding:18px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+}
+
+.pokemon-card{
+    min-height:190px;
+
+    padding:13px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:12px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.05),
+            rgba(255,255,255,.01)
+        );
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.pokemon-card:hover{
+    transform:
+        translateY(-7px)
+        scale(1.015);
+
+    border-color:
+        rgba(255,55,55,.45);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.45);
+}
+
+.number{
+    position:absolute;
+
+    top:10px;
+    right:10px;
+
+    color:#596671;
+
+    font-size:9px;
+}
+
+/* =====================================================
+   IMAGENS REAIS DOS POKÉMON
+===================================================== */
+
+.pokemon-image{
+    height:125px;
+
+    display:grid;
+
+    place-items:center;
+
+    position:relative;
+}
+
+.pokemon-image::before{
+    content:"";
+
+    position:absolute;
+
+    width:90px;
+    height:90px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,50,50,.22),
+            transparent 70%
+        );
+
+    filter:blur(8px);
+
+    animation:holoGlow 2s infinite alternate;
+}
+
+@keyframes holoGlow{
+
+    from{
+        opacity:.4;
+        transform:scale(.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.15);
+    }
+
+}
+
+.pokemon-image img{
+    position:relative;
+
+    z-index:2;
+
+    width:115px;
+    height:115px;
+
+    object-fit:contain;
+
+    filter:
+        drop-shadow(
+            0 10px 12px rgba(0,0,0,.65)
+        );
+
+    transition:.4s;
+
+    animation:pokemonFloat 3s ease-in-out infinite;
+}
+
+.pokemon-card:hover .pokemon-image img{
+    transform:
+        scale(1.18)
+        translateY(-5px);
+
+    filter:
+        drop-shadow(
+            0 0 14px rgba(255,60,60,.7)
+        )
+        drop-shadow(
+            0 15px 20px rgba(0,0,0,.8)
+        );
+}
+
+@keyframes pokemonFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+}
+
+.pokemon-card strong{
+    font-size:11px;
+}
+
+.type-tag{
+    display:inline-block;
+
+    padding:4px 7px;
+
+    margin-top:7px;
+
+    border-radius:5px;
+
+    background:rgba(255,255,255,.07);
+
+    color:#aeb8c0;
+
+    font-size:8px;
+}
+
+/* =====================================================
+   TIME
+===================================================== */
+
+.team-row{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 18px;
+
+    border-bottom:1px solid rgba(255,255,255,.045);
+}
+
+.mini-ball{
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    border:1px solid white;
+
+    background:
+        linear-gradient(
+            #e8323d 0 46%,
+            #111 46% 54%,
+            #eee 54%
+        );
+}
+
+.team-info{
+    flex:1;
+}
+
+.team-info strong{
+    font-size:11px;
+}
+
+.team-info small{
+    display:block;
+
+    color:#64717c;
+
+    font-size:8px;
+
+    margin-top:3px;
+}
+
+.hp{
+    width:80px;
+    height:5px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:#1b2228;
+}
+
+.hp i{
+    display:block;
+
+    height:100%;
+
+    width:80%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff3434,
+            #ffb33f
+        );
+}
+
+/* =====================================================
+   TIPOS
+===================================================== */
+
+.type-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:12px;
+}
+
+.type-card{
+    padding:20px;
+
+    border-radius:13px;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:rgba(255,255,255,.025);
+
+    transition:.3s;
+}
+
+.type-card:hover{
+    transform:translateY(-5px);
+
+    border-color:#ff4141;
+
+    box-shadow:
+        0 0 25px rgba(255,40,40,.08);
+}
+
+.type-symbol{
+    font-size:30px;
+
+    margin-bottom:10px;
+}
+
+.type-card h3{
+    font-size:14px;
+
+    margin-bottom:8px;
+}
+
+.type-card p{
+    color:#65727c;
+
+    font-size:10px;
+
+    line-height:1.7;
+}
+
+.weak{
+    color:#ff5555;
+}
+
+.resist{
+    color:#55e69a;
+}
+
+/* =====================================================
+   LENDÁRIOS
+===================================================== */
+
+.legendary-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:14px;
+}
+
+.legendary{
+    min-height:260px;
+
+    padding:18px;
+
+    border-radius:15px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(255,50,50,.10),
+            transparent 45%
+        ),
+        rgba(255,255,255,.025);
+
+    position:relative;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.legendary:hover{
+    transform:translateY(-8px);
+
+    border-color:
+        rgba(255,55,55,.5);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.45);
+}
+
+.legend-image{
+    height:170px;
+
+    display:grid;
+
+    place-items:center;
+}
+
+.legend-image img{
+    width:155px;
+    height:155px;
+
+    object-fit:contain;
+
+    filter:
+        drop-shadow(
+            0 0 15px rgba(255,255,255,.25)
+        );
+
+    transition:.4s;
+}
+
+.legendary:hover .legend-image img{
+    transform:
+        scale(1.12)
+        translateY(-6px);
+
+    filter:
+        drop-shadow(
+            0 0 20px rgba(255,60,60,.75)
+        );
+}
+
+.legendary h3{
+    font-size:13px;
+}
+
+.legendary p{
+    color:#67747f;
+
+    font-size:9px;
+
+    margin-top:5px;
+}
+
+.region{
+    display:inline-block;
+
+    margin-top:9px;
+
+    color:#ff5555;
+
+    font-size:8px;
+}
+
+/* =====================================================
+   MAPA
+===================================================== */
+
+.map{
+    height:420px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(60,180,100,.1),
+            transparent 40%
+        );
+}
+
+.map-grid{
+    position:absolute;
+
+    inset:30px;
+
+    border:1px solid rgba(100,255,180,.08);
+
+    background:
+        linear-gradient(
+            45deg,
+            transparent 48%,
+            rgba(100,255,180,.05) 49% 51%,
+            transparent 52%
+        );
+
+    background-size:50px 50px;
+}
+
+.route{
+    position:absolute;
+
+    width:65%;
+    height:3px;
+
+    left:18%;
+    top:50%;
+
+    background:#ff4141;
+
+    box-shadow:0 0 15px #ff4141;
+
+    transform:rotate(-12deg);
+}
+
+.city{
+    position:absolute;
+
+    width:13px;
+    height:13px;
+
+    border-radius:50%;
+
+    background:#ff4141;
+
+    box-shadow:0 0 20px #ff4141;
+
+    animation:cityPulse 1.5s infinite;
+}
+
+.city span{
+    position:absolute;
+
+    left:18px;
+    top:-3px;
+
+    white-space:nowrap;
+
+    color:#aeb8c0;
+
+    font-size:9px;
+}
+
+.c1{left:15%;top:72%}
+.c2{left:34%;top:53%}
+.c3{left:48%;top:35%}
+.c4{left:67%;top:45%}
+.c5{left:82%;top:22%}
+
+@keyframes cityPulse{
+
+    50%{
+        transform:scale(1.6);
+
+        opacity:.5;
+    }
+
+}
+
+/* =====================================================
+   GINÁSIOS
+===================================================== */
+
+.gym-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:14px;
+}
+
+.gym{
+    padding:20px;
+
+    border-radius:13px;
+
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,.07);
+
+    background:rgba(255,255,255,.025);
+
+    transition:.3s;
+}
+
+.gym:hover{
+    transform:translateY(-5px);
+
+    border-color:#ff4141;
+}
+
+.badge{
+    font-size:45px;
+
+    margin-bottom:12px;
+}
+
+.gym h3{
+    font-size:12px;
+}
+
+.gym p{
+    color:#65727c;
+
+    font-size:9px;
+
+    margin-top:6px;
+}
+
+.unlocked{
+    color:#55e69a;
+
+    font-size:8px;
+
+    margin-top:10px;
+}
+
+/* =====================================================
+   BATALHA
+===================================================== */
+
+.battle{
+    height:550px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,50,50,.2);
+
+    background:
+        radial-gradient(
+            circle at 70% 25%,
+            rgba(255,40,40,.12),
+            transparent 25%
+        ),
+        #070b10;
+}
+
+.battle-pokemon{
+    position:absolute;
+
+    font-size:125px;
+
+    filter:
+        drop-shadow(
+            0 20px 20px rgba(0,0,0,.7)
+        );
+}
+
+.enemy{
+    right:17%;
+    top:18%;
+}
+
+.player{
+    left:16%;
+    bottom:20%;
+}
+
+.battle-info{
+    position:absolute;
+
+    width:210px;
+
+    padding:15px;
+
+    background:rgba(5,8,12,.9);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:9px;
+
+    z-index:2;
+}
+
+.enemy-info{
+    left:40px;
+    top:40px;
+}
+
+.player-info{
+    right:40px;
+    bottom:115px;
+}
+
+.battle-info strong{
+    font-size:12px;
+}
+
+.battle-info small{
+    float:right;
+
+    color:#89949d;
+}
+
+.battle-hp{
+    height:6px;
+
+    margin-top:10px;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    background:#20262c;
+}
+
+.battle-hp span{
+    display:block;
+
+    width:70%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff3030,
+            #ffb13c
+        );
+}
+
+.moves{
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:1px;
+
+    background:#151a1f;
+
+    z-index:3;
+}
+
+.move{
+    padding:18px;
+
+    text-align:center;
+
+    background:#080d12;
+
+    color:#bfc8ce;
+
+    cursor:pointer;
+
+    font-size:10px;
+
+    transition:.2s;
+}
+
+.move:hover{
+    color:#ff5b5b;
+
+    background:
+        rgba(255,40,40,.08);
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast{
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    padding:14px 18px;
+
+    background:#091116;
+
+    border:1px solid #ff4040;
+
+    border-radius:8px;
+
+    font-size:10px;
+
+    box-shadow:
+        0 0 30px rgba(255,40,40,.2);
+
+    transform:translateY(120px);
+
+    transition:.4s;
+
+    z-index:100;
+}
+
+.toast.show{
+    transform:translateY(0);
+}
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+@media(max-width:1100px){
+
+    .stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .two{
+        grid-template-columns:1fr;
+    }
+
+    .legendary-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .gym-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:750px){
+
+    .sidebar{
+        width:65px;
+    }
+
+    .main{
+        margin-left:65px;
+
+        width:
+            calc(100% - 65px);
+    }
+
+    .logo{
+        justify-content:center;
+
+        padding:10px;
+    }
+
+    .logo h2,
+    .trainer,
+    .nav-title,
+    .nav-item span,
+    .version{
+        display:none;
+    }
+
+    .nav-item{
+        justify-content:center;
+    }
+
+    .content{
+        padding:18px;
+    }
+
+    .hero-text{
+        max-width:100%;
+    }
+
+    .holo{
+        opacity:.12;
+
+        right:-70px;
+    }
+
+    .pokemon-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .type-grid{
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .legendary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gym-grid{
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .search{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     PARTÍCULAS
+===================================================== -->
+
+<div class="particles">
+
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+</div>
+
+<div class="app">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="ball"></div>
+
+        <h2>
+            POKÉ<span>NEXUS</span>
+        </h2>
+
+    </div>
+
+    <div class="trainer">
+
+        <div class="label">
+            TRAINER PROFILE
+        </div>
+
+        <div class="trainer-box">
+
+            <div class="avatar">
+                NG
+            </div>
+
+            <div>
+
+                <strong>
+                    RED // TRAINER
+                </strong>
+
+                <small>
+                    KANTO · LV.42
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <div class="nav-title">
+            DATABASE
+        </div>
+
+        <div
+            class="nav-item active"
+            onclick="openPage('home',this)"
+        >
+
+            <div class="nav-icon">
+                ◈
+            </div>
+
+            <span>
+                Dashboard
+            </span>
+
+        </div>
+
+        <div
+            class="nav-item"
+            onclick="openPage('pokedex',this)"
+        >
+
+            <div class="nav-icon">
+                ◉
+            </div>
+
+            <span>
+                Pokédex
+            </span>
+
+        </div>
+
+        <div
+            class="nav-item"
+            onclick="openPage('types',this)"
+        >
+
+            <div class="nav-icon">
+                ⚡
+            </div>
+
+            <span>
+                Tipos & Fraquezas
+            </span>
+
+        </div>
+
+        <div
+            class="nav-item"
+            onclick="openPage('legendary',this)"
+        >
+
+            <div class="nav-icon">
+                ✦
+            </div>
+
+            <span>
+                Lendários
+            </span>
+
+        </div>
+
+        <div class="nav-title">
+            FIRE RED
+        </div>
+
+        <div
+            class="nav-item"
+            onclick="openPage('map',this)"
+        >
+
+            <div class="nav-icon">
+                ⌖
+            </div>
+
+            <span>
+                Mapa de Kanto
+            </span>
+
+        </div>
+
+        <div
+            class="nav-item"
+            onclick="openPage('gyms',this)"
+        >
+
+            <div class="nav-icon">
+                ♛
+            </div>
+
+            <span>
+                Ginásios
+            </span>
+
+        </div>
+
+        <div
+            class="nav-item"
+            onclick="openPage('battle',this)"
+        >
+
+            <div class="nav-icon">
+                ⚔
+            </div>
+
+            <span>
+                Arena de Batalha
+            </span>
+
+        </div>
+
+    </nav>
+
+    <div class="version">
+        NEXUS SYSTEM // 2026
+    </div>
+
+</aside>
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div class="breadcrumb">
+
+        KANTO /
+        <b id="currentPage">
+            DASHBOARD
+        </b>
+
+    </div>
+
+    <input
+        class="search"
+        id="search"
+        placeholder="⌕ Pesquisar Pokémon..."
+    >
+
+</header>
+
+<div class="content">
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section
+    class="page active"
+    id="home"
+>
+
+<div class="heading">
+
+    <div>
+
+        <h1>
+            POKÉMON NEXUS
+        </h1>
+
+        <p>
+            Central avançada de dados Pokémon e universo FireRed.
+        </p>
+
+    </div>
+
+    <button
+        class="button"
+        onclick="notify('DATABASE ONLINE')"
+    >
+        ● SYSTEM ONLINE
+    </button>
+
+</div>
+
+<div class="hero">
+
+    <div class="hero-text">
+
+        <small>
+            NEURAL POKÉDEX SYSTEM
+        </small>
+
+        <h2>
+            WELCOME, TRAINER.
+        </h2>
+
+        <p>
+            Explore Pokémon, descubra seus tipos,
+            encontre suas fraquezas, conheça os
+            lendários e reviva a jornada de Pokémon
+            FireRed.
+        </p>
+
+        <br>
+
+        <button
+            class="button"
+            onclick="openPage('pokedex')"
+        >
+            OPEN POKÉDEX →
+        </button>
+
+    </div>
+
+    <div class="holo">
+
+        <div class="orbit"></div>
+
+        <div class="holo-ball"></div>
+
+    </div>
+
+</div>
+
+<div class="stats">
+
+    <div class="stat">
+
+        <small>
+            POKÉMON KANTO
+        </small>
+
+        <strong>
+            151
+        </strong>
+
+        <span>
+            GENERATION I
+        </span>
+
+    </div>
+
+    <div class="stat">
+
+        <small>
+            TIPOS
+        </small>
+
+        <strong>
+            18
+        </strong>
+
+        <span>
+            TYPE DATABASE
+        </span>
+
+    </div>
+
+    <div class="stat">
+
+        <small>
+            LENDÁRIOS
+        </small>
+
+        <strong>
+            50+
+        </strong>
+
+        <span>
+            DATABASE
+        </span>
+
+    </div>
+
+    <div class="stat">
+
+        <small>
+            INSÍGNIAS
+        </small>
+
+        <strong>
+            08
+        </strong>
+
+        <span>
+            KANTO
+        </span>
+
+    </div>
+
+</div>
+
+<div class="two">
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            STARTER POKÉMON
+        </h3>
+
+        <span>
+            KANTO
+        </span>
+
+    </div>
+
+    <div
+        class="pokemon-grid"
+        id="starterList"
+    ></div>
+
+</div>
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            ACTIVE TEAM
+        </h3>
+
+        <span>
+            6 / 6
+        </span>
+
+    </div>
+
+    <div class="team-row">
+
+        <div class="mini-ball"></div>
+
+        <div class="team-info">
+
+            <strong>
+                Charizard
+            </strong>
+
+            <small>
+                FIRE / FLYING · LV.42
+            </small>
+
+        </div>
+
+        <div class="hp">
+            <i></i>
+        </div>
+
+    </div>
+
+    <div class="team-row">
+
+        <div class="mini-ball"></div>
+
+        <div class="team-info">
+
+            <strong>
+                Pikachu
+            </strong>
+
+            <small>
+                ELECTRIC · LV.39
+            </small>
+
+        </div>
+
+        <div class="hp">
+            <i style="width:92%"></i>
+        </div>
+
+    </div>
+
+    <div class="team-row">
+
+        <div class="mini-ball"></div>
+
+        <div class="team-info">
+
+            <strong>
+                Blastoise
+            </strong>
+
+            <small>
+                WATER · LV.41
+            </small>
+
+        </div>
+
+        <div class="hp">
+            <i style="width:76%"></i>
+        </div>
+
+    </div>
+
+    <div class="team-row">
+
+        <div class="mini-ball"></div>
+
+        <div class="team-info">
+
+            <strong>
+                Gengar
+            </strong>
+
+            <small>
+                GHOST / POISON · LV.40
+            </small>
+
+        </div>
+
+        <div class="hp">
+            <i style="width:88%"></i>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================================
+     POKÉDEX
+===================================================== -->
+
+<section
+    class="page"
+    id="pokedex"
+>
+
+<div class="heading">
+
+    <div>
+
+        <h1>
+            POKÉDEX KANTO
+        </h1>
+
+        <p>
+            Os 151 Pokémon da primeira geração.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            POKÉMON DATABASE
+        </h3>
+
+        <span>
+            #001 — #151
+        </span>
+
+    </div>
+
+    <div
+        class="pokemon-grid"
+        id="pokemonList"
+    ></div>
+
+</div>
+
+</section>
+
+<!-- =====================================================
+     TIPOS
+===================================================== -->
+
+<section
+    class="page"
+    id="types"
+>
+
+<div class="heading">
+
+    <div>
+
+        <h1>
+            TIPOS & FRAQUEZAS
+        </h1>
+
+        <p>
+            Descubra vantagens e desvantagens.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="type-grid">
+
+<div class="type-card">
+
+<div class="type-symbol">
+🔥
+</div>
+
+<h3>
+FOGO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Água, Terra e Pedra.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Fogo, Planta, Gelo, Inseto,
+Aço e Fada.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+💧
+</div>
+
+<h3>
+ÁGUA
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Elétrico e Planta.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Fogo, Água, Gelo e Aço.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🌿
+</div>
+
+<h3>
+PLANTA
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Fogo, Gelo, Veneno,
+Voador e Inseto.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Água, Elétrico, Planta e Terra.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+⚡
+</div>
+
+<h3>
+ELÉTRICO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Terra.
+
+<br>
+
+<strong class="resist">
+Imune:
+</strong>
+
+Nenhuma.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Elétrico, Voador e Aço.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+❄️
+</div>
+
+<h3>
+GELO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Fogo, Lutador,
+Pedra e Aço.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Gelo.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🥊
+</div>
+
+<h3>
+LUTADOR
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Voador, Psíquico e Fada.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Inseto, Pedra e Sombrio.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+☠️
+</div>
+
+<h3>
+VENENO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Terra e Psíquico.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Planta, Lutador,
+Veneno, Inseto e Fada.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🌍
+</div>
+
+<h3>
+TERRA
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Água, Planta e Gelo.
+
+<br>
+
+<strong class="resist">
+Imune:
+</strong>
+
+Elétrico.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🪽
+</div>
+
+<h3>
+VOADOR
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Elétrico, Gelo e Pedra.
+
+<br>
+
+<strong class="resist">
+Imune:
+</strong>
+
+Terra.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🔮
+</div>
+
+<h3>
+PSÍQUICO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Inseto, Fantasma e Sombrio.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Lutador e Psíquico.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🐛
+</div>
+
+<h3>
+INSETO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Fogo, Voador e Pedra.
+
+<br>
+
+<strong class="resist">
+Resiste:
+</strong>
+
+Planta, Lutador e Terra.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🪨
+</div>
+
+<h3>
+PEDRA
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Água, Planta, Lutador,
+Terra e Aço.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+👻
+</div>
+
+<h3>
+FANTASMA
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Fantasma e Sombrio.
+
+<br>
+
+<strong class="resist">
+Imune:
+</strong>
+
+Normal e Lutador.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🐉
+</div>
+
+<h3>
+DRAGÃO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Gelo, Dragão e Fada.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🌑
+</div>
+
+<h3>
+SOMBRIO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Lutador, Inseto e Fada.
+
+<br>
+
+<strong class="resist">
+Imune:
+</strong>
+
+Psíquico.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+⚙️
+</div>
+
+<h3>
+AÇO
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Fogo, Lutador e Terra.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+🧚
+</div>
+
+<h3>
+FADA
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Veneno e Aço.
+
+<br>
+
+<strong class="resist">
+Imune:
+</strong>
+
+Dragão.
+
+</p>
+
+</div>
+
+<div class="type-card">
+
+<div class="type-symbol">
+⚪
+</div>
+
+<h3>
+NORMAL
+</h3>
+
+<p>
+
+<strong class="weak">
+Fraco contra:
+</strong>
+
+Lutador.
+
+<br>
+
+<strong class="resist">
+Imune:
+</strong>
+
+Fantasma.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================================
+     LENDÁRIOS
+===================================================== -->
+
+<section
+    class="page"
+    id="legendary"
+>
+
+<div class="heading">
+
+<div>
+
+<h1>
+ARQUIVO DOS LENDÁRIOS
+</h1>
+
+<p>
+Pokémon lendários de várias regiões.
+</p>
+
+</div>
+
+</div>
+
+<div
+    class="legendary-grid"
+    id="legendaryList"
+></div>
+
+</section>
+
+<!-- =====================================================
+     MAPA
+===================================================== -->
+
+<section
+    class="page"
+    id="map"
+>
+
+<div class="heading">
+
+<div>
+
+<h1>
+MAPA HOLOGRÁFICO DE KANTO
+</h1>
+
+<p>
+Principais cidades de Pokémon FireRed.
+</p>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="map">
+
+<div class="map-grid"></div>
+
+<div class="route"></div>
+
+<div class="city c1">
+<span>
+PALLET TOWN
+</span>
+</div>
+
+<div class="city c2">
+<span>
+VIRIDIAN
+</span>
+</div>
+
+<div class="city c3">
+<span>
+PEWTER
+</span>
+</div>
+
+<div class="city c4">
+<span>
+CELADON
+</span>
+</div>
+
+<div class="city c5">
+<span>
+SAFFRON
+</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================================
+     GINÁSIOS
+===================================================== -->
+
+<section
+    class="page"
+    id="gyms"
+>
+
+<div class="heading">
+
+<div>
+
+<h1>
+GINÁSIOS DE KANTO
+</h1>
+
+<p>
+Os oito desafios de Pokémon FireRed.
+</p>
+
+</div>
+
+</div>
+
+<div class="gym-grid">
+
+<div class="gym">
+
+<div class="badge">
+🪨
+</div>
+
+<h3>
+BROCK
+</h3>
+
+<p>
+Pewter City · Pedra
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+<div class="gym">
+
+<div class="badge">
+💧
+</div>
+
+<h3>
+MISTY
+</h3>
+
+<p>
+Cerulean City · Água
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+<div class="gym">
+
+<div class="badge">
+⚡
+</div>
+
+<h3>
+LT. SURGE
+</h3>
+
+<p>
+Vermilion City · Elétrico
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+<div class="gym">
+
+<div class="badge">
+🌿
+</div>
+
+<h3>
+ERIKA
+</h3>
+
+<p>
+Celadon City · Planta
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+<div class="gym">
+
+<div class="badge">
+☠️
+</div>
+
+<h3>
+KOGA
+</h3>
+
+<p>
+Fuchsia City · Veneno
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+<div class="gym">
+
+<div class="badge">
+🔮
+</div>
+
+<h3>
+SABRINA
+</h3>
+
+<p>
+Saffron City · Psíquico
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+<div class="gym">
+
+<div class="badge">
+🔥
+</div>
+
+<h3>
+BLAINE
+</h3>
+
+<p>
+Cinnabar Island · Fogo
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+<div class="gym">
+
+<div class="badge">
+🌍
+</div>
+
+<h3>
+GIOVANNI
+</h3>
+
+<p>
+Viridian City · Terra
+</p>
+
+<div class="unlocked">
+✓ CONCLUÍDO
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================================
+     BATALHA
+===================================================== -->
+
+<section
+    class="page"
+    id="battle"
+>
+
+<div class="heading">
+
+<div>
+
+<h1>
+BATTLE ARENA
+</h1>
+
+<p>
+Simulação de batalha Pokémon.
+</p>
+
+</div>
+
+</div>
+
+<div class="battle">
+
+<div class="battle-info enemy-info">
+
+<strong>
+MEWTWO
+</strong>
+
+<small>
+LV.50
+</small>
+
+<div class="battle-hp">
+
+<span style="width:67%"></span>
+
+</div>
+
+</div>
+
+<div class="battle-pokemon enemy">
+🧬
+</div>
+
+<div class="battle-pokemon player">
+🔥
+</div>
+
+<div class="battle-info player-info">
+
+<strong>
+CHARIZARD
+</strong>
+
+<small>
+LV.42
+</small>
+
+<div class="battle-hp">
+
+<span style="width:83%"></span>
+
+</div>
+
+</div>
+
+<div class="moves">
+
+<div
+    class="move"
+    onclick="attack('FLAMETHROWER')"
+>
+🔥 FLAMETHROWER
+</div>
+
+<div
+    class="move"
+    onclick="attack('FLY')"
+>
+🪽 FLY
+</div>
+
+<div
+    class="move"
+    onclick="attack('SLASH')"
+>
+⚔️ SLASH
+</div>
+
+<div
+    class="move"
+    onclick="attack('DRAGON CLAW')"
+>
+🐉 DRAGON CLAW
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+</div>
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+<script>
+
+/* =====================================================
+   NAVEGAÇÃO
+===================================================== */
+
+function openPage(id,element){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("active");
+        });
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+    document
+        .querySelectorAll(".nav-item")
+        .forEach(item=>{
+            item.classList.remove("active");
+        });
+
+    if(element){
+        element.classList.add("active");
+    }
+
+    document
+        .getElementById("currentPage")
+        .innerText=id.toUpperCase();
+
+    window.scrollTo(0,0);
+
+}
+
+/* =====================================================
+   NOTIFICAÇÃO
+===================================================== */
+
+function notify(text){
+
+    const toast=
+        document.getElementById("toast");
+
+    toast.innerText=text;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+        toast.classList.remove("show");
+    },2500);
+
+}
+
+/* =====================================================
+   BANCO DOS 151 POKÉMON
+===================================================== */
+
+const pokemonData=[
+
+["001","BULBASAUR","GRASS / POISON"],
+["002","IVYSAUR","GRASS / POISON"],
+["003","VENUSAUR","GRASS / POISON"],
+["004","CHARMANDER","FIRE"],
+["005","CHARMELEON","FIRE"],
+["006","CHARIZARD","FIRE / FLYING"],
+["007","SQUIRTLE","WATER"],
+["008","WARTORTLE","WATER"],
+["009","BLASTOISE","WATER"],
+["010","CATERPIE","BUG"],
+["011","METAPOD","BUG"],
+["012","BUTTERFREE","BUG / FLYING"],
+["013","WEEDLE","BUG / POISON"],
+["014","KAKUNA","BUG / POISON"],
+["015","BEEDRILL","BUG / POISON"],
+["016","PIDGEY","NORMAL / FLYING"],
+["017","PIDGEOTTO","NORMAL / FLYING"],
+["018","PIDGEOT","NORMAL / FLYING"],
+["019","RATTATA","NORMAL"],
+["020","RATICATE","NORMAL"],
+["021","SPEAROW","NORMAL / FLYING"],
+["022","FEAROW","NORMAL / FLYING"],
+["023","EKANS","POISON"],
+["024","ARBOK","POISON"],
+["025","PIKACHU","ELECTRIC"],
+["026","RAICHU","ELECTRIC"],
+["027","SANDSHREW","GROUND"],
+["028","SANDSLASH","GROUND"],
+["029","NIDORAN♀","POISON"],
+["030","NIDORINA","POISON"],
+["031","NIDOQUEEN","POISON / GROUND"],
+["032","NIDORAN♂","POISON"],
+["033","NIDORINO","POISON"],
+["034","NIDOKING","POISON / GROUND"],
+["035","CLEFAIRY","FAIRY"],
+["036","CLEFABLE","FAIRY"],
+["037","VULPIX","FIRE"],
+["038","NINETALES","FIRE"],
+["039","JIGGLYPUFF","NORMAL / FAIRY"],
+["040","WIGGLYTUFF","NORMAL / FAIRY"],
+["041","ZUBAT","POISON / FLYING"],
+["042","GOLBAT","POISON / FLYING"],
+["043","ODDISH","GRASS / POISON"],
+["044","GLOOM","GRASS / POISON"],
+["045","VILEPLUME","GRASS / POISON"],
+["046","PARAS","BUG / GRASS"],
+["047","PARASECT","BUG / GRASS"],
+["048","VENONAT","BUG / POISON"],
+["049","VENOMOTH","BUG / POISON"],
+["050","DIGLETT","GROUND"],
+["051","DUGTRIO","GROUND"],
+["052","MEOWTH","NORMAL"],
+["053","PERSIAN","NORMAL"],
+["054","PSYDUCK","WATER"],
+["055","GOLDUCK","WATER"],
+["056","MANKEY","FIGHTING"],
+["057","PRIMEAPE","FIGHTING"],
+["058","GROWLITHE","FIRE"],
+["059","ARCANINE","FIRE"],
+["060","POLIWAG","WATER"],
+["061","POLIWHIRL","WATER"],
+["062","POLIWRATH","WATER / FIGHTING"],
+["063","ABRA","PSYCHIC"],
+["064","KADABRA","PSYCHIC"],
+["065","ALAKAZAM","PSYCHIC"],
+["066","MACHOP","FIGHTING"],
+["067","MACHOKE","FIGHTING"],
+["068","MACHAMP","FIGHTING"],
+["069","BELLSPROUT","GRASS / POISON"],
+["070","WEEPINBELL","GRASS / POISON"],
+["071","VICTREEBEL","GRASS / POISON"],
+["072","TENTACOOL","WATER / POISON"],
+["073","TENTACRUEL","WATER / POISON"],
+["074","GEODUDE","ROCK / GROUND"],
+["075","GRAVELER","ROCK / GROUND"],
+["076","GOLEM","ROCK / GROUND"],
+["077","PONYTA","FIRE"],
+["078","RAPIDASH","FIRE"],
+["079","SLOWPOKE","WATER / PSYCHIC"],
+["080","SLOWBRO","WATER / PSYCHIC"],
+["081","MAGNEMITE","ELECTRIC / STEEL"],
+["082","MAGNETON","ELECTRIC / STEEL"],
+["083","FARFETCHD","NORMAL / FLYING"],
+["084","DODUO","NORMAL / FLYING"],
+["085","DODRIO","NORMAL / FLYING"],
+["086","SEEL","WATER"],
+["087","DEWGONG","WATER / ICE"],
+["088","GRIMER","POISON"],
+["089","MUK","POISON"],
+["090","SHELLDER","WATER"],
+["091","CLOYSTER","WATER / ICE"],
+["092","GASTLY","GHOST / POISON"],
+["093","HAUNTER","GHOST / POISON"],
+["094","GENGAR","GHOST / POISON"],
+["095","ONIX","ROCK / GROUND"],
+["096","DROWZEE","PSYCHIC"],
+["097","HYPNO","PSYCHIC"],
+["098","KRABBY","WATER"],
+["099","KINGLER","WATER"],
+["100","VOLTORB","ELECTRIC"],
+["101","ELECTRODE","ELECTRIC"],
+["102","EXEGGCUTE","GRASS / PSYCHIC"],
+["103","EXEGGUTOR","GRASS / PSYCHIC"],
+["104","CUBONE","GROUND"],
+["105","MAROWAK","GROUND"],
+["106","HITMONLEE","FIGHTING"],
+["107","HITMONCHAN","FIGHTING"],
+["108","LICKITUNG","NORMAL"],
+["109","KOFFING","POISON"],
+["110","WEEZING","POISON"],
+["111","RHYHORN","GROUND / ROCK"],
+["112","RHYDON","GROUND / ROCK"],
+["113","CHANSEY","NORMAL"],
+["114","TANGELA","GRASS"],
+["115","KANGASKHAN","NORMAL"],
+["116","HORSEA","WATER"],
+["117","SEADRA","WATER"],
+["118","GOLDEEN","WATER"],
+["119","SEAKING","WATER"],
+["120","STARYU","WATER"],
+["121","STARMIE","WATER / PSYCHIC"],
+["122","MR. MIME","PSYCHIC / FAIRY"],
+["123","SCYTHER","BUG / FLYING"],
+["124","JYNX","ICE / PSYCHIC"],
+["125","ELECTABUZZ","ELECTRIC"],
+["126","MAGMAR","FIRE"],
+["127","PINSIR","BUG"],
+["128","TAUROS","NORMAL"],
+["129","MAGIKARP","WATER"],
+["130","GYARADOS","WATER / FLYING"],
+["131","LAPRAS","WATER / ICE"],
+["132","DITTO","NORMAL"],
+["133","EEVEE","NORMAL"],
+["134","VAPOREON","WATER"],
+["135","JOLTEON","ELECTRIC"],
+["136","FLAREON","FIRE"],
+["137","PORYGON","NORMAL"],
+["138","OMANYTE","ROCK / WATER"],
+["139","OMASTAR","ROCK / WATER"],
+["140","KABUTO","ROCK / WATER"],
+["141","KABUTOPS","ROCK / WATER"],
+["142","AERODACTYL","ROCK / FLYING"],
+["143","SNORLAX","NORMAL"],
+["144","ARTICUNO","ICE / FLYING"],
+["145","ZAPDOS","ELECTRIC / FLYING"],
+["146","MOLTRES","FIRE / FLYING"],
+["147","DRATINI","DRAGON"],
+["148","DRAGONAIR","DRAGON"],
+["149","DRAGONITE","DRAGON / FLYING"],
+["150","MEWTWO","PSYCHIC"],
+["151","MEW","PSYCHIC"]
+
+];
+
+/* =====================================================
+   CRIAR CARD DOS POKÉMON
+===================================================== */
+
+function createPokemonCard(p){
+
+    const id=parseInt(p[0]);
+
+    const card=
+        document.createElement("div");
+
+    card.className="pokemon-card";
+
+    card.innerHTML=`
+
+        <span class="number">
+            #${p[0]}
+        </span>
+
+        <div class="pokemon-image">
+
+            <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png"
+                alt="${p[1]}"
+                loading="lazy"
+            >
+
+        </div>
+
+        <strong>
+            ${p[1]}
+        </strong>
+
+        <br>
+
+        <span class="type-tag">
+            ${p[2]}
+        </span>
+
+    `;
+
+    card.onclick=()=>{
+        notify(
+            "POKÉDEX SCAN → "+p[1]
+        );
+    };
+
+    return card;
+
+}
+
+/* =====================================================
+   POKÉDEX
+===================================================== */
+
+const pokemonList=
+    document.getElementById(
+        "pokemonList"
+    );
+
+pokemonData.forEach(p=>{
+
+    pokemonList.appendChild(
+        createPokemonCard(p)
+    );
+
+});
+
+/* =====================================================
+   STARTERS
+===================================================== */
+
+const starterList=
+    document.getElementById(
+        "starterList"
+    );
+
+[1,4,7].forEach(id=>{
+
+    const pokemon=
+        pokemonData.find(
+            p=>parseInt(p[0])===id
+        );
+
+    starterList.appendChild(
+        createPokemonCard(pokemon)
+    );
+
+});
+
+/* =====================================================
+   LENDÁRIOS
+===================================================== */
+
+const legendaryData=[
+
+["144","ARTICUNO","ICE / FLYING","KANTO"],
+["145","ZAPDOS","ELECTRIC / FLYING","KANTO"],
+["146","MOLTRES","FIRE / FLYING","KANTO"],
+["150","MEWTWO","PSYCHIC","KANTO"],
+
+["243","RAIKOU","ELECTRIC","JOHTO"],
+["244","ENTEI","FIRE","JOHTO"],
+["245","SUICUNE","WATER","JOHTO"],
+["249","LUGIA","PSYCHIC / FLYING","JOHTO"],
+["250","HO-OH","FIRE / FLYING","JOHTO"],
+
+["377","REGIROCK","ROCK","HOENN"],
+["378","REGICE","ICE","HOENN"],
+["379","REGISTEEL","STEEL","HOENN"],
+["380","LATIAS","DRAGON / PSYCHIC","HOENN"],
+["381","LATIOS","DRAGON / PSYCHIC","HOENN"],
+["382","KYOGRE","WATER","HOENN"],
+["383","GROUDON","GROUND","HOENN"],
+["384","RAYQUAZA","DRAGON / FLYING","HOENN"],
+
+["480","UXIE","PSYCHIC","SINNOH"],
+["481","MESPRIT","PSYCHIC","SINNOH"],
+["482","AZELF","PSYCHIC","SINNOH"],
+["483","DIALGA","STEEL / DRAGON","SINNOH"],
+["484","PALKIA","WATER / DRAGON","SINNOH"],
+["487","GIRATINA","GHOST / DRAGON","SINNOH"],
+
+["638","COBALION","STEEL / FIGHTING","UNOVA"],
+["639","TERRAKION","ROCK / FIGHTING","UNOVA"],
+["640","VIRIZION","GRASS / FIGHTING","UNOVA"],
+["643","RESHIRAM","DRAGON / FIRE","UNOVA"],
+["644","ZEKROM","DRAGON / ELECTRIC","UNOVA"],
+["646","KYUREM","DRAGON / ICE","UNOVA"],
+
+["716","XERNEAS","FAIRY","KALOS"],
+["717","YVELTAL","DARK / FLYING","KALOS"],
+["718","ZYGARDE","DRAGON / GROUND","KALOS"],
+
+["791","SOLGALEO","PSYCHIC / STEEL","ALOLA"],
+["792","LUNALA","PSYCHIC / GHOST","ALOLA"],
+["800","NECROZMA","PSYCHIC","ALOLA"],
+
+["888","ZACIAN","FAIRY","GALAR"],
+["889","ZAMAZENTA","FIGHTING","GALAR"],
+["890","ETERNATUS","POISON / DRAGON","GALAR"],
+
+["1007","KORAIDON","FIGHTING / DRAGON","PALDEA"],
+["1008","MIRAIDON","ELECTRIC / DRAGON","PALDEA"]
+
+];
+
+const legendaryList=
+    document.getElementById(
+        "legendaryList"
+    );
+
+legendaryData.forEach(p=>{
+
+    const card=
+        document.createElement("div");
+
+    card.className="legendary";
+
+    card.innerHTML=`
+
+        <div class="legend-image">
+
+            <img
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p[0]}.png"
+                alt="${p[1]}"
+                loading="lazy"
+            >
+
+        </div>
+
+        <h3>
+            ${p[1]}
+        </h3>
+
+        <p>
+            ${p[2]}
+        </p>
+
+        <span class="region">
+            ${p[3]}
+        </span>
+
+    `;
+
+    card.onclick=()=>{
+
+        notify(
+            p[1]+" // "+p[2]+" // "+p[3]
+        );
+
+    };
+
+    legendaryList.appendChild(card);
+
+});
+
+/* =====================================================
+   PESQUISA
+===================================================== */
+
+document
+.getElementById("search")
+.addEventListener("input",function(){
+
+    const value=
+        this.value
+        .toLowerCase();
+
+    document
+    .querySelectorAll(
+        "#pokemonList .pokemon-card"
+    )
+    .forEach(card=>{
+
+        card.style.display=
+            card.innerText
+            .toLowerCase()
+            .includes(value)
+            ?
+            "block"
+            :
+            "none";
+
+    });
+
+});
+
+/* =====================================================
+   BATALHA
+===================================================== */
+
+function attack(move){
+
+    notify(
+        "CHARIZARD USED → "+move
+    );
+
+}
+
+</script>
+
+</body>
+</html>
+```
